@@ -1,4 +1,4 @@
-package com.book.servlet;
+package com.book.servlet.auth;
 
 import com.book.service.UserService;
 import com.book.service.impl.UserServiceImpl;
@@ -31,6 +31,13 @@ public class LoginServlet extends HttpServlet {
             context.setVariable("failure", true);
             req.getSession().removeAttribute("login-failure");
         }
+        //已经登录成功 就不要跳转回登录界面了 直接跳转到首页 和登录成功重定向一样样的
+        //缓存的问题 用生命周期clean来解决
+        if(req.getSession().getAttribute("user") != null) {
+            resp.sendRedirect("index");
+            //return 表示不执行下面的方法了
+            //return;
+        }
         // 渲染 "login.html" 模板，并将结果写入 HTTP 响应流
         ThymeleafUtil.process("login.html",context,resp.getWriter());
         //context.removeVariable("failure");
@@ -44,8 +51,8 @@ public class LoginServlet extends HttpServlet {
         //调用用户session验证的方法 auth
         if(service.auth(username,password,req.getSession()) == true){
             //登录跳转成功
-            //resp.sendRedirect("index");
-            resp.getWriter().write("Login success");
+            resp.sendRedirect("index");
+            //resp.getWriter().write("Login success");
         }else{
 
             //需要在 login界面显示 登录失败的红字

@@ -179,7 +179,7 @@
                                 </div>
                                 <div class="icon-info-text">
                                     <h5 class="ad-title">学生数量</h5>
-                                    <h4 class="ad-card-title" th:text="${student_count}"></h4>
+<!--                                    <h4 class="ad-card-title" th:text="${student_count}"></h4>-->
                                 </div>
                             </div>
                         </div>
@@ -193,7 +193,7 @@
                                 </div>
                                 <div class="icon-info-text">
                                     <h5 class="ad-title">书籍数量</h5>
-                                    <h4 class="ad-card-title" th:text="${book_count}">15k</h4>
+<!--                                    <h4 class="ad-card-title" th:text="${book_count}">15k</h4>-->
                                 </div>
                             </div>
                         </div>
@@ -207,7 +207,7 @@
                                 </div>
                                 <div class="icon-info-text">
                                     <h5 class="ad-title">借阅数量</h5>
-                                    <h4 class="ad-card-title" th:text="${borrow_list.size()}">420k</h4>
+<!--                                    <h4 class="ad-card-title" th:text="${borrow_list.size()}">420k</h4>-->
                                 </div>
                             </div>
                         </div>
@@ -253,14 +253,14 @@
                                                 </tr>
                                             </thead>
                                             <tbody>
-                                                    <tr th:each="borrow : ${borrow_list}">
-                                                        <td th:text="'#'+${borrow.getBook_id()}">#JH2033</td>
-                                                        <td th:text="${borrow.getBook_name()}">我是书名</td>
-                                                        <td th:text="${borrow.getTime()}">22/06/2021</td>
-                                                        <td th:text="${borrow.getStudent_name()}">我是学生</td>
-                                                        <td th:text="'#'+${borrow.getStudent_id()}">#1111</td>
+<!--                                                    <tr th:each="borrow : ${borrow_list}">-->
+<!--                                                        <td th:text="'#'+${borrow.getBook_id()}">#JH2033</td>-->
+<!--                                                        <td th:text="${borrow.getBook_name()}">我是书名</td>-->
+<!--                                                        <td th:text="${borrow.getTime()}">22/06/2021</td>-->
+<!--                                                        <td th:text="${borrow.getStudent_name()}">我是学生</td>-->
+<!--                                                        <td th:text="'#'+${borrow.getStudent_id()}">#1111</td>-->
                                                     <td class="relative">
-                                                        <a class="action-btn " th:href="'return-book?id='+${borrow.getId()}">
+<!--                                                        <a class="action-btn " th:href="'return-book?id='+${borrow.getId()}">-->
                                                             <svg class="default-size " viewbox="0 0 341.333 341.333 ">
                                                                 <g>
                                                                     <g>

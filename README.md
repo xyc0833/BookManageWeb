@@ -63,3 +63,8 @@ resp.setDateHeader("Expires", 0);
 - 后退时看到红字是浏览器缓存导致的，通过添加响应头可以解决。
 
 要不要我帮你把这段禁止缓存的代码直接加到你的登录 Servlet 里？
+
+
+
+index.html 
+全局搜索 th: 记得改回来
