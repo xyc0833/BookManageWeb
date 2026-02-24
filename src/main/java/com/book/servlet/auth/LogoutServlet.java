@@ -15,6 +15,6 @@ public class LogoutServlet extends HttpServlet {
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         //退出的话 先删除用户的信息 在去login重定向
         req.getSession().removeAttribute("user");
-        resp.sendRedirect("/login");
+        resp.sendRedirect("/book_manager/login");
     }
 }

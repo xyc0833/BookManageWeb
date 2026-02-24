@@ -56,19 +56,31 @@ public class LoginServlet extends HttpServlet {
             resp.sendRedirect("index");
             //return 表示不执行下面的方法了
             //return;
+        }else{
+            // 渲染 "login.html" 模板，并将结果写入 HTTP 响应流
+            ThymeleafUtil.process("login.html",context,resp.getWriter());
+            //context.removeVariable("failure");
         }
-        // 渲染 "login.html" 模板，并将结果写入 HTTP 响应流
-        ThymeleafUtil.process("login.html",context,resp.getWriter());
-        //context.removeVariable("failure");
+
     }
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        resp.setContentType("text/html; charset=UTF-8");
         String username = req.getParameter("username");
         String password = req.getParameter("password");
-        String remember = req.getParameter("remember-me");
+        boolean rememberMe = req.getParameter("remenber-me") != null;
         //调用用户session验证的方法 auth
         if(service.auth(username,password,req.getSession()) == true){
+            if (rememberMe) {
+                // 创建Cookie,存储用户名和密码
+                Cookie usernameCookie = new Cookie("username", username);
+                Cookie passwordCookie = new Cookie("password", password);
+                usernameCookie.setMaxAge(604800); // 设置Cookie有效期为7天
+                passwordCookie.setMaxAge(604800);
+                resp.addCookie(usernameCookie);
+                resp.addCookie(passwordCookie);
+            }
             //登录跳转成功
             resp.sendRedirect("index");
             //resp.getWriter().write("Login success");
@@ -79,5 +91,8 @@ public class LoginServlet extends HttpServlet {
             //如果登录失败 丢给doGet方法处理
             this.doGet(req, resp);
         }
+        //        在doGet方法中,我们首先检查是否存在用户名和密码Cookie,如果存在,则将它们存储在username和password变量中
+//        然后,我们将这些值添加到Thymeleaf的上下文中,以便在模板中使用它们
+//        在doPost方法中,我们检查remenber-me参数是否存在。如果存在,则表示用户选择了"记住我",我们创建用户名和密码Cookie,并将它们添加到响应中
     }
 }
