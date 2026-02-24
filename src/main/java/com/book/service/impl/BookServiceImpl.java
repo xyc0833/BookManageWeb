@@ -7,17 +7,21 @@ import com.book.entity.Borrow;
 import com.book.entity.Student;
 import com.book.service.BookService;
 import com.book.utils.MybatisUtil;
+import lombok.extern.slf4j.Slf4j;
 import org.apache.ibatis.session.SqlSession;
 
 import java.util.*;
 import java.util.stream.Collectors;
 
+//@Slf4j
 public class BookServiceImpl implements BookService {
 
     @Override
     public List<Borrow> getBorrowList() {
+
         try (SqlSession sqlSession =  MybatisUtil.getSession()){
             BookMapper mapper =  sqlSession.getMapper(BookMapper.class);
+            //log.info("123332132" + mapper.toString());
             return mapper.getBorrowList();
         }
     }
@@ -72,12 +76,26 @@ public List<Book> getActiveBookList() {
 //    }
     @Override
     public Map<Book, Boolean> getBookList() {
+        // 步骤1：收集所有已被借出的图书ID，存入Set集合
         Set<Integer> set = new HashSet<>();
-        this.getBorrowList().forEach(borrow -> set.add(borrow.getBook_id()));
+        // 调用getBorrowList()获取所有借阅记录，遍历每一条借阅记录
+        this.getBorrowList().forEach(borrow -> {
+            // 提取借阅记录中的“图书ID”（book_id），存入Set集合
+            set.add(borrow.getBook_id());
+        });
+
+        // 步骤2：查询所有图书，并匹配“是否被借出”状态
         try (SqlSession sqlSession = MybatisUtil.getSession()){
+            // LinkedHashMap保证图书顺序和查询结果一致
             Map<Book, Boolean> map = new LinkedHashMap<>();
             BookMapper mapper = sqlSession.getMapper(BookMapper.class);
-            mapper.getBookList().forEach(book -> map.put(book, set.contains(book.getBid())));
+            // 查询所有图书列表，遍历每一本图书
+            mapper.getBookList().forEach(book -> {
+                // 核心判断：当前图书的ID（bid）是否在“已借出图书ID集合”中
+                // - 如果在：说明该图书已被借出，值为true
+                // - 如果不在：说明该图书未被借出，值为false
+                map.put(book, set.contains(book.getBid()));
+            });
             return map;
         }
     }

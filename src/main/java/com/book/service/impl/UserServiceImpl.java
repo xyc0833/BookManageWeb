@@ -4,11 +4,14 @@ import com.book.dao.UserMapper;
 import com.book.entity.User;
 import com.book.service.UserService;
 import com.book.utils.MybatisUtil;
+import lombok.extern.java.Log;
+import lombok.extern.slf4j.Slf4j;
 import org.apache.ibatis.session.SqlSession;
 
 import jakarta.servlet.http.HttpSession;
 
 // 用户业务层实现类：实现 UserService 接口，处理用户登录认证的核心业务逻辑
+@Slf4j
 public class UserServiceImpl implements UserService {
     // 实现接口中定义的登录认证方法
     // 参数说明：
@@ -17,6 +20,7 @@ public class UserServiceImpl implements UserService {
     // session：HttpSession 对象，用于存储登录状态
     @Override
     public boolean auth(String username, String password, HttpSession session) {
+        log.info("测试 表示调用了 auth方法");
         // 1. 尝试获取 MyBatis 的 SqlSession（数据库会话）
         // try-with-resources 语法：自动关闭 SqlSession，避免资源泄漏
         try (SqlSession sqlSession =  MybatisUtil.getSession()){

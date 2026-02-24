@@ -26,6 +26,10 @@ public interface BookMapper {
     @Delete("delete from borrow where id = #{id}")
     void deleteBorrow(String id);
 
+    //column=数据库字段，property=实体类属性
+    @Results({
+            @Result(column = "info",property = "desc")
+    })
     @Select("select * from book")
     List<Book> getBookList();
 
@@ -33,6 +37,6 @@ public interface BookMapper {
     void deleteBook(int bid);
     //test
     //使用反引号将 desc 列名包裹起来，这样可以确保它不被误认为是关键字
-    @Insert("insert into book(title,`desc`,price) values(#{title}, #{desc}, #{price})")
+    @Insert("insert into book(title,info,price) values(#{title}, #{desc}, #{price})")
     void addBook(@Param("title")String title, @Param("desc")String desc, @Param("price")double price);
 }

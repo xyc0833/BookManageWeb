@@ -5,6 +5,7 @@ import com.book.service.impl.UserServiceImpl;
 import com.book.utils.ThymeleafUtil;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -25,6 +26,24 @@ public class LoginServlet extends HttpServlet {
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         //ServletContext对象  全局唯一  可以通过getServletContext()来获取到此对象 此对象也能设置附加值
         Context context = new Context();
+
+        // 检查是否存在用户名和密码Cookie
+        Cookie[] cookies = req.getCookies();
+        String username = null;
+        String password = null;
+        if (cookies != null) {
+            for (Cookie cookie : cookies) {
+                if (cookie.getName().equals("username")) {
+                    username = cookie.getValue();
+                } else if (cookie.getName().equals("password")) {
+                    password = cookie.getValue();
+                }
+            }
+        }
+
+        // 将用户名和密码添加到上下文中
+        context.setVariable("username", username);
+        context.setVariable("password", password);
 
         //doPost这里如果传入 “登录失败”的话
         if(req.getSession().getAttribute("login-failure") != null){
